@@ -13,7 +13,7 @@
 
 <h2 id="english">English</h2>
 
-SideKick is a VSCode extension that combines a **Claude Code terminal** on the left with a **live HTML preview** on the right. Click elements in the preview to edit text, colors, fonts, and images visually — changes sync back to source in real time. Send selected elements to Claude Code for AI-powered code generation.
+SideKick is a VSCode extension that combines a **Claude Code/HERMES or other ai agent terminal** on the left with a **live HTML preview** on the right. Click elements in the preview to edit text, colors, fonts, and images visually — changes sync back to source in real time. Send selected elements to Claude Code for AI-powered code generation.
 
 ### Features
 
@@ -43,7 +43,7 @@ SideKick is a VSCode extension that combines a **Claude Code terminal** on the l
 
 <h2 id="中文">中文</h2>
 
-SideKick 是一个 VSCode 扩展，将 **Claude Code 终端**（左）与 **实时 HTML 预览**（右）并排显示。点击预览中的元素即可可视化编辑文字、颜色、字体、图片——修改实时同步回左侧源码。选中元素发送给 Claude Code 进行 AI 编程。
+SideKick 是一个 VSCode 扩展，将 **Claude Code/HERMES等AI终端**（左）与 **实时 HTML 预览**（右）并排显示。点击预览中的元素即可可视化编辑文字、颜色、字体、图片——修改实时同步回左侧源码。选中元素发送给 Claude Code 进行 AI 编程。
 
 ### 功能
 
