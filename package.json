@@ -1,0 +1,117 @@
+{
+  "name": "sidekick",
+  "displayName": "SideKick",
+  "description": "Claude Code + live preview side-by-side. Click to edit visually, sync back to source.",
+  "version": "0.1.0",
+  "publisher": "ai-live-preview",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/ai-live-preview"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:aiLivePreview.open",
+    "onWebviewPanel:aiLivePreview"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "test": "npx tsx src/terminal/manager.test.ts",
+    "watch": "tsc -watch -p ./"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiLivePreview.open",
+        "title": "SideKick: Open"
+      },
+      {
+        "command": "aiLivePreview.sendToClaude",
+        "title": "SideKick: Send to Claude"
+      },
+      {
+        "command": "aiLivePreview.toggleAI",
+        "title": "SideKick: Toggle AI"
+      },
+      {
+        "command": "aiLivePreview.stop",
+        "title": "SideKick: Stop"
+      },
+      {
+        "command": "aiLivePreview.exportHtml",
+        "title": "SideKick: Export HTML Snapshot"
+      },
+      {
+        "command": "aiLivePreview.exportPDF",
+        "title": "SideKick: Export as PDF"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "aiLivePreview.open",
+          "when": "resourceLangId == html"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "aiLivePreview.open",
+          "when": "editorLangId == html",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SideKick",
+      "properties": {
+        "aiLivePreview.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable AI Live Preview"
+        },
+        "aiLivePreview.autoStartClaudeCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start Claude Code terminal when opening preview"
+        },
+        "aiLivePreview.portNumber": {
+          "type": "number",
+          "default": 3000,
+          "description": "Port number for the local HTTP server"
+        },
+        "aiLivePreview.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh preview on file changes"
+        },
+        "aiLivePreview.refreshDebounce": {
+          "type": "number",
+          "default": 300,
+          "description": "Debounce time in milliseconds before refreshing preview"
+        },
+        "aiLivePreview.showEditToolbar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the visual edit toolbar in the preview"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

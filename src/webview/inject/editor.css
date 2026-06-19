@@ -1,0 +1,424 @@
+/* AI Live Preview — Injected Editor Styles */
+/* ClickDeck-inspired floating panel */
+
+:root {
+  --ailp-bg: #1e1e1e;
+  --ailp-border: #3c3c3c;
+  --ailp-text: #cccccc;
+  --ailp-accent: #007acc;
+  --ailp-accent-hover: #1a8ad4;
+  --ailp-btn-bg: #2d2d2d;
+  --ailp-btn-hover: #3e3e3e;
+  --ailp-danger: #f44747;
+  --ailp-radius: 6px;
+  --ailp-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --ailp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Full-page overlay for element selection mode */
+.ailp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999997;
+  cursor: crosshair;
+  background: rgba(0, 120, 215, 0.05);
+  pointer-events: auto;
+}
+
+/* Blue dashed outline on selected element */
+.ailp-selection-outline {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999998;
+  border: 2px dashed #007acc;
+  background: rgba(0, 120, 215, 0.08);
+  transition: all 0.12s ease;
+  border-radius: 2px;
+}
+
+/* Image resize handle — drag to resize */
+.ailp-resize-handle {
+  position: fixed;
+  z-index: 1000000;
+  width: 16px;
+  height: 16px;
+  background: #007acc;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  cursor: nwse-resize;
+  pointer-events: auto;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+.ailp-resize-handle:hover {
+  background: #1a8ad4;
+  transform: scale(1.2);
+}
+
+/* Floating edit toolbar — compact, positioned near element */
+.ailp-edit-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ailp-border);
+  border-radius: 8px;
+  box-shadow: var(--ailp-shadow);
+  font-family: var(--ailp-font);
+  font-size: 12px;
+  color: var(--ailp-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  user-select: none;
+  transition: opacity 0.15s ease;
+  pointer-events: auto;
+}
+
+.ailp-edit-panel * {
+  box-sizing: border-box;
+}
+
+.ailp-tb-tag {
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 10px;
+  color: #888;
+  padding: 2px 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ailp-tb-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--ailp-border);
+  margin: 0 2px;
+}
+
+.ailp-tb-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid transparent;
+  color: var(--ailp-text);
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--ailp-font);
+  line-height: 1.3;
+  transition: background 0.1s;
+  white-space: nowrap;
+  min-width: 26px;
+  text-align: center;
+}
+
+.ailp-tb-btn:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: var(--ailp-border);
+}
+
+.ailp-tb-btn:active {
+  background: var(--ailp-accent);
+  color: #fff;
+}
+
+.ailp-tb-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ailp-tb-btn:disabled:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: transparent;
+}
+
+.ailp-tb-close {
+  margin-left: 2px;
+  font-size: 14px;
+  padding: 2px 5px;
+  min-width: auto;
+}
+
+.ailp-tb-close:hover {
+  background: var(--ailp-danger);
+  color: #fff;
+  border-color: var(--ailp-danger);
+}
+
+.ailp-tb-color {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--ailp-border);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 1px;
+  background: rgba(255,255,255,0.08);
+}
+
+.ailp-tb-color::-webkit-color-swatch-wrapper { padding: 0; }
+.ailp-tb-color::-webkit-color-swatch { border: none; border-radius: 2px; }
+
+/* Font family dropdown */
+.ailp-tb-font-select {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--ailp-border);
+  color: var(--ailp-text);
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: var(--ailp-font);
+  line-height: 1.3;
+  max-width: 180px;
+  min-width: 90px;
+  outline: none;
+  transition: background 0.1s;
+}
+.ailp-tb-font-select:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: var(--ailp-border);
+}
+.ailp-tb-font-select option {
+  background: #1e1e1e;
+  color: #cccccc;
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+/* Inline text editor */
+.ailp-text-editor {
+  position: fixed;
+  z-index: 1000000;
+  border: 2px solid var(--ailp-accent);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: var(--ailp-bg);
+  resize: both;
+  min-width: 100px;
+  min-height: 24px;
+  outline: none;
+  box-shadow: var(--ailp-shadow);
+}
+
+/* Undo/redo disabled state */
+
+/* ── Annotation: mode hint overlay ────────────────────── */
+.ailp-annotate-hint {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000001;
+  background: #1e1e1e;
+  border: 1px solid #007acc;
+  border-radius: 6px;
+  padding: 6px 16px;
+  color: #cccccc;
+  font-family: var(--ailp-font);
+  font-size: 13px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  animation: ailp-fade-in 0.2s ease;
+}
+
+@keyframes ailp-fade-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Annotation: drawn region (active drawing) ────────── */
+.ailp-annotate-region {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999996;
+  border: 2px dashed #0078d7;
+  background: rgba(0, 120, 215, 0.1);
+  border-radius: 2px;
+}
+
+/* ── Annotation: finalized region ─────────────────────── */
+.ailp-annotate-region.finalized {
+  border: 2px solid #00c864;
+  background: rgba(0, 200, 100, 0.08);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ailp-annotate-region.finalized:hover {
+  background: rgba(0, 200, 100, 0.15);
+}
+
+/* ── Annotation: source region (move) ─────────────────── */
+.ailp-annotate-region.source {
+  border: 2px solid #f0a030;
+  background: rgba(240, 160, 48, 0.12);
+}
+
+.ailp-annotate-region.source.finalized {
+  border: 2px solid #f0a030;
+  background: rgba(240, 160, 48, 0.08);
+}
+
+/* ── Annotation: target region (move) ─────────────────── */
+.ailp-annotate-region.target {
+  border: 2px solid #00c864;
+  background: rgba(0, 200, 100, 0.12);
+}
+
+.ailp-annotate-region.target.finalized {
+  border: 2px solid #00c864;
+  background: rgba(0, 200, 100, 0.08);
+}
+
+/* ── Annotation: pill badge label ─────────────────────── */
+.ailp-annotate-label {
+  position: fixed;
+  z-index: 999997;
+  background: #252526;
+  border: 1px solid #007acc;
+  border-radius: 12px;
+  padding: 2px 8px;
+  color: #cccccc;
+  font-family: var(--ailp-font);
+  font-size: 11px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  line-height: 18px;
+}
+
+.ailp-annotate-label.source-label {
+  border-color: #f0a030;
+}
+
+.ailp-annotate-label:hover {
+  background: #333333;
+}
+
+/* ── Annotation: text input for notes ─────────────────── */
+.ailp-annotate-input {
+  position: fixed;
+  z-index: 1000002;
+  background: #1e1e1e;
+  border: 2px solid #007acc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #cccccc;
+  font-family: var(--ailp-font);
+  font-size: 12px;
+  min-width: 240px;
+  min-height: 60px;
+  resize: both;
+  outline: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.ailp-annotate-input::placeholder {
+  color: #666;
+}
+
+/* ── CC Activity toast badge ──────────────────────────── */
+.ailp-cc-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000003;
+  background: #007acc;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-family: var(--ailp-font);
+  font-size: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  animation: ailp-toast-in 0.3s ease, ailp-toast-out 0.3s ease 4.7s forwards;
+  pointer-events: none;
+}
+
+@keyframes ailp-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes ailp-toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ── Presentation Mode ─────────────────────────────── */
+.ailp-present-nav {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(30, 30, 30, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.ailp-present-nav.visible {
+  opacity: 1;
+}
+
+.ailp-present-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 6px;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--ailp-font);
+  line-height: 1;
+}
+
+.ailp-present-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.ailp-present-close {
+  font-size: 20px;
+  margin-left: 4px;
+}
+
+.ailp-present-close:hover {
+  background: rgba(244, 71, 71, 0.35);
+  color: #f44747;
+}
+
+.ailp-present-counter {
+  color: #ccc;
+  font-family: var(--ailp-font);
+  font-size: 13px;
+  min-width: 60px;
+  text-align: center;
+  user-select: none;
+}
+

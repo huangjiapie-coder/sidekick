@@ -1,0 +1,17 @@
+.vscode/**
+.git/**
+.github/**
+node_modules/**
+src/**
+.hermes/**
+*.html
+PROGRESS.md
+DEVLOG.md
+*.png
+tsconfig.json
+CLAUDE.md
+out/**/*.map
+out/**/*.test.*
+out/test_*.js
+out/test_*.js.map
+out/export/pngExport.*
