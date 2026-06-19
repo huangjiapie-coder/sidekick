@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/user/ai-live-preview"
+    "url": "https://github.com/huangjiapie-coder/sidekick"
   },
   "engines": {
     "vscode": "^1.85.0"
