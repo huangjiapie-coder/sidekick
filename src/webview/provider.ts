@@ -34,6 +34,11 @@ export class WebviewProvider implements vscode.Disposable {
       }
     );
 
+    // Mark as disposed when user closes the panel
+    this.panel.onDidDispose(() => {
+      this._disposed = true;
+    });
+
     this.updateContent();
 
     this.panel.webview.onDidReceiveMessage((message) => {
@@ -77,9 +82,12 @@ export class WebviewProvider implements vscode.Disposable {
         case 'ailp-request-fonts':
           this.enumerateFonts();
           break;
-        case 'send-to-ai':
-          vscode.commands.executeCommand('aiLivePreview.sendToClaude');
-          break;
+      case 'send-to-ai':
+        {
+          const tab = this.tabs[this.activeTabIndex];
+          vscode.commands.executeCommand('aiLivePreview.sendToClaude', tab?.filePath);
+        }
+        break;
         case 'open-in-browser':
           {
             const tab = this.tabs[this.activeTabIndex];

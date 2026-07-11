@@ -167,10 +167,23 @@ export function activate(context: vscode.ExtensionContext): void {
       if (!prompt) {
         // No content — just discover/open the agent terminal (prompt if needed)
         const term = await terminalManager.ensureAgentTerminal(true);
-        if (term) term.show(true);
+        if (term) {
+          term.show(true);
+          vscode.window.showInformationMessage('AI terminal focused — type your prompt');
+        } else {
+          vscode.window.showWarningMessage('No AI agent terminal selected.');
+        }
         return;
       }
-      await terminalManager.sendPrompt(prompt);
+      // If data is a file path (e.g. from "Send to AI" button), read it and build a prompt
+      if (fs.existsSync(prompt) && prompt.match(/\.html?$/i)) {
+        const html = fs.readFileSync(prompt, 'utf-8');
+        const filename = path.basename(prompt);
+        const aiPrompt = `I'm working on this HTML file: ${filename}\n\nPlease review and help improve it. Here's the full content:\n\n\`\`\`html\n${html}\n\`\`\``;
+        await terminalManager.sendPrompt(aiPrompt);
+      } else {
+        await terminalManager.sendPrompt(prompt);
+      }
     }
 
     // CC Output tracking: take snapshot before CC processes

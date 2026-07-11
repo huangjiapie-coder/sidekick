@@ -1,9 +1,10 @@
 {
-  "name": "sidekick",
-  "displayName": "SideKick",
+  "name": "sidekick-html-editor",
+  "displayName": "SideKick HTML Editor",
   "description": "Claude Code + live preview side-by-side. Click to edit visually, sync back to source.",
-  "version": "0.1.0",
-  "publisher": "ai-live-preview",
+  "version": "0.1.1",
+  "icon": "images/sidekick.png",
+  "publisher": "huangjiapei",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -21,8 +22,9 @@
   ],
   "main": "./out/extension.js",
   "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
+    "vscode:prepublish": "npm run compile && node esbuild.config.mjs",
+    "compile": "tsc -p ./ --noEmit",
+    "bundle": "node esbuild.config.mjs",
     "test": "npx tsx src/terminal/manager.test.ts",
     "watch": "tsc -watch -p ./"
   },
@@ -109,6 +111,7 @@
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
     "typescript": "^5.3.0"
   },
   "dependencies": {

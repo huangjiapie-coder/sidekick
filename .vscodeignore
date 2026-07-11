@@ -15,3 +15,9 @@ out/**/*.test.*
 out/test_*.js
 out/test_*.js.map
 out/export/pngExport.*
+# Only keep bundled extension.js, webview files, and CSS
+out/edit/**
+out/export/**
+out/server/**
+out/terminal/**
+out/watcher/**
