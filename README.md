@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="icon.png" width="128" alt="SideKick">
-</p>
+
 
 <h1 align="center">SideKick</h1>
 <p align="center">Claude Code + Live Preview, side by side.</p>
